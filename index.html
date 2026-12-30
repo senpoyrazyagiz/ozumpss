@@ -253,7 +253,7 @@ body:has(#pin:not([hidden]):not(.off):not(.sm)) .dlgw{place-items:start center;p
   </main>
   <footer id="status"></footer>
 </div>
-<input id="file" type="file" accept=".sav,.zsav,.xlsx,.csv,.txt,.tsv,.dat" hidden>
+<input id="file" type="file" hidden>
 <aside id="pin" hidden></aside>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script>
@@ -1129,7 +1129,7 @@ const SAMPLES = [
 ];
 </script>
 <script>
-/* Ders veri setleri. İkisi de UYDURMADIR: gerçek ODY211.sav dosyası değildir; değerler, ders slaytlarındaki tablo ve test sonuçlarını verecek biçimde üretilmiştir. */
+/* Ders veri setleri. 'ody' (80 kişi) UYDURMADIR: gerçek ODY211.sav dosyası değildir; değerler, ders slaytlarındaki tablo ve test sonuçlarını verecek biçimde üretilmiştir. 'tanitim' (20 kişi) dersin gerçek dosyasıdır (ODY211 SPSS tanıtımı.sav). */
 const KE = [[0, 'Kadın'], [1, 'Erkek']], YV = [[0, 'Yok'], [1, 'Var']], EGT = [[1, 'İlköğretim'], [2, 'Lise'], [3, 'Üniversite'], [4, 'Lisansüstü']];
 const ODY_ROWS = [
   [1,47,1,4,2,2,1,1,23,0,56,57,62,57.5,64,68,6.8,6.6,3.77,4.34,44,44,50,48.4,0,0],[2,43,0,2,1,3,1,1,62,2,59,60,49,49,76,76,4.7,4.6,4,4.45,44,40,66.8,68,0,0],[3,48,1,2,2,3,1,2,80,6,73.5,73.5,79,74,64,76,3.6,3.8,4.02,4.63,34,30,60.4,50,0,1],[4,58,0,2,2,null,0,2,70,3,45.5,47,52,50,80,84,5.7,6.3,5.47,6.07,14,10,null,null,1,1],
@@ -1155,7 +1155,12 @@ const ODY_ROWS = [
 ];
 const COURSE = [
   { id: 'ody', t: ['Ders verisi: ODY211 benzeri (80 kişi)', 'Course data: ODY211-like (80 people)'], d: ['5–14. derslerdeki örneklerin verisi. Gerçek dosya değildir; slayttaki sonuçları verecek biçimde üretilmiştir.', 'Data for lectures 5–14. Not the real file; generated to give the results shown on the slides.'], make: () => newDS('ODY211_benzeri', [V('ID', '', 'nominal'), V('Yaş', '', 'scale'), V('Cinsiyet', '', 'nominal', 0, KE), V('Eğitim.düzeyi', '', 'ordinal', 0, EGT), V('Kayıp.tipi', '', 'nominal', 0, [[1, 'İletim'], [2, 'Sensörinöral'], [3, 'Mixed']]), V('Kayıp.derecesi', '', 'ordinal', 0, [[1, 'Hafif'], [2, 'Orta'], [3, 'İleri'], [4, 'Çok ileri']]), V('Tinnitus.varlığı', '', 'nominal', 0, YV), V('Cihaz.taraf', '', 'nominal', 0, [[1, 'Tek taraflı'], [2, 'Çift taraflı']]), V('Cihaz.kullanım.süresi.ay', '', 'scale'), V('Kontrol.sayısı', '', 'scale'), V('PTA.ön', '', 'scale', 2), V('PTA.son', '', 'scale', 2), V('SRT.ön', '', 'scale', 2), V('SRT.son', '', 'scale', 2), V('KAY.ön', '', 'scale'), V('KAY.son', '', 'scale'), V('Günlük.kullanım.süresi.ön', '', 'scale', 1), V('Günlük.kullanım.süresi.son', '', 'scale', 1), V('SADL.ön', '', 'scale', 2), V('SADL.son', '', 'scale', 2), V('HHIA.ön', '', 'scale'), V('HHIA.son', '', 'scale'), V('TFI.ön', '', 'scale', 1), V('TFI.son', '', 'scale', 1), V('Cihaz.uyum', '', 'nominal', 0, [[0, 'Uyumsuz'], [1, 'Uyumlu']]), V('Cihaz.memnuniyet', '', 'nominal', 0, [[0, 'Memnun değil'], [1, 'Memnun']])], ODY_ROWS.map(r => r.slice())) },
-  { id: 'tanitim', t: ['Ders verisi: SPSS tanıtımı (20 kişi)', 'Course data: SPSS introduction (20 people)'], d: ['4. dersin verisi: Compute, Recode, Split File ve Select Cases alıştırmaları. Uydurma veridir.', 'Data for lecture 4: Compute, Recode, Split File, Select Cases. Made-up data.'], make: () => { const yas = [24, 31, 47, 62, 55, 68, 39, 73, 44, 58, 27, 52, 36, 65, 49, 60, 33, 41, 70, 57], sse = [30, 42.5, 50, 60, 47.5, 65, 35, 72.5, 55, 62.5, 27.5, 45, 57.5, 52.5, 40, 67.5, 32.5, 37.5, 70, 50], uni = [1, 2, 3, 5, 6, 7, 10, 11, 12, 17], tin0 = [1, 5, 7, 10, 11, 14, 17, 19], ay = [14, 26, 38, 60, 9, 72, 18, 84, 31, 45, 6, 22, 50, 66, 12, 54, 28, 35, 90, 41], h1 = [22, 34, 46, 58, 40, 62, 28, 70, 44, 52, 18, 38, 48, 50, 30, 64, 26, 32, 66, 42], h2 = [18, 30, 36, 50, 38, 52, 22, 64, 40, 40, 18, 30, 42, 46, 24, 58, 20, 30, 54, 38]; return newDS('ODY211_SPSS_tanitimi_benzeri', [V('ID', '', 'nominal'), V('Yaş', '', 'scale'), V('Cinsiyet', '', 'nominal', 0, KE), V('Eğitim.düzeyi', '', 'ordinal', 0, EGT), V('Cihaz.taraf', '', 'nominal', 0, [[1, 'Unilateral'], [2, 'Bilateral']]), V('Tinnitus.varlığı', '', 'nominal', 0, YV), V('Cihaz.kullanım.süresi.ay', '', 'scale'), V('SSE500', '', 'scale', 2), V('SSE1000', '', 'scale', 2), V('SSE2000', '', 'scale', 2), V('HHIA.ön', '', 'scale'), V('HHIA.son', '', 'scale')], yas.map((y, i) => [i + 1, y, i % 2, [2, 3, 1, 4, 2, 1, 3, 2, 3, 1, 4, 2, 3, 1, 2, 1, 3, 4, 1, 2][i], uni.includes(i + 1) ? 1 : 2, tin0.includes(i + 1) ? 0 : 1, ay[i], sse[i], sse[i] + 2.5, sse[i] + 5, h1[i], h2[i]])); } },
+  { id: 'tanitim', t: ['Ders verisi: SPSS tanıtımı (20 kişi)', 'Course data: SPSS introduction (20 people)'], d: ['4. dersin gerçek dosyası (ODY211 SPSS tanıtımı.sav): Compute, Recode, Split File ve Select Cases alıştırmaları.', 'The real file of lecture 4 (ODY211 SPSS tanıtımı.sav): Compute, Recode, Split File, Select Cases.'], make: () => newDS('ODY211 SPSS tanıtımı', [V('ID', '', 'nominal'), V('Yaş', '', 'scale'), V('Cinsiyet', '', 'nominal', 0, KE), V('Eğitim.düzeyi', '', 'nominal', 0, [[0, 'İlk/Orta'], [1, 'Lise'], [2, 'Üniversite'], [3, 'Lisansüstü']]), V('Cihaz.taraf', '', 'nominal', 0, [[1, 'Unilateral'], [2, 'Bilateral']]), V('Tinnitus.varlığı', '', 'nominal', 0, YV), V('Cihaz.kullanım.süresi.ay', '', 'scale'), V('SSE500', '', 'scale', 2), V('SSE1000', '', 'scale', 2), V('SSE2000', '', 'scale', 2), V('HHIA.ön', '', 'scale'), V('HHIA.son', '', 'scale')], [
+    [1,24,0,2,1,0,8,30,32.5,35,18,12], [2,31,1,2,1,1,18,42.5,45,47.5,32,26], [3,47,0,1,2,1,36,50,52.5,55,38,28], [4,62,1,0,2,1,72,60,62.5,65,52,38],
+    [5,55,0,2,1,0,24,47.5,50,52.5,34,30], [6,68,1,1,2,1,96,65,67.5,70,58,42], [7,39,0,3,1,0,12,35,37.5,40,22,18], [8,73,1,0,2,1,108,72.5,75,77.5,66,48],
+    [9,44,1,2,1,1,30,55,57.5,60,44,34], [10,58,0,1,2,0,60,62.5,65,67.5,48,36], [11,27,1,2,1,0,6,27.5,30,32.5,16,14], [12,52,0,3,2,1,48,45,47.5,50,36,28],
+    [13,66,1,1,2,1,84,57.5,60,62.5,54,40], [14,35,0,2,1,0,15,40,42.5,45,28,22], [15,76,1,0,2,1,102,75,77.5,80,70,52], [16,49,1,2,1,1,40,47.5,50,52.5,40,32],
+    [17,61,0,1,2,0,66,60,62.5,65,46,38], [18,42,0,2,1,1,22,42.5,45,47.5,30,26], [19,70,1,0,2,1,90,67.5,70,70,60,44], [20,33,0,3,1,0,10,32.5,35,37.5,20,16]]) },
   { id: 'giris', t: ['Ders verisi: veri girişi örneği (5 kişi)', 'Course data: data entry example (5 people)'], d: ['3.2. dersteki küçük tablo: No, ad soyad, cinsiyet, yaş, boy, kilo.', 'The small table of lecture 3.2.'], make: () => newDS('veri_girisi', [V('No', '', 'nominal'), newVar('Ad_soyad', { type: 'str', width: 20, dec: 0, align: 'left', measure: 'nominal', label: 'Adı Soyadı' }), V('cinsiyet', 'Cinsiyet', 'nominal', 0, SEX), V('yas', 'Yaş (yıl)', 'scale'), V('boy', 'Boy (m)', 'scale', 2), V('kilo', 'Vücut ağırlığı (kg)', 'scale')], [[1, 'Civan Akın', 1, 32, 1.72, 65], [2, 'Murat Dert', 2, 25, 1.58, 60], [3, 'Ayşe Bahadır', 1, 22, 1.75, 60], [4, 'Hakan Dağlı', 2, 25, 1.8, 70], [5, 'Mert Yiğit', 2, 32, 1.72, 72]]) },
 ];
 SAMPLES.unshift(...COURSE); const sampleOf = id => SAMPLES.find(s => s.id === id);
@@ -1232,21 +1237,21 @@ DERS.push({ id: '3.2', t: 'SPSS’in Tanıtımı ve Veri Girişi', q: 'SPSS penc
     { q: 'Ad soyad değişkeninin Type’ı ne olmalı?', o: ['Numeric', 'String', 'Date', 'Scale'], a: 1, e: 'Metin değerler String olarak tanımlanır.' }]]
 ] });
 
-const yasG = [24, 31, 47, 62, 55, 68, 39, 73, 44, 58, 27, 52];
+const yasG = [24, 31, 47, 62, 55, 68, 39, 73, 44, 58, 27, 52, 66, 35, 76, 49, 61, 42, 70, 33];
 DERS.push({ id: '4', t: 'Transform ve Data Menüleri', q: 'Yeni değişken üretmek, sınıflandırmak, analizi gruplara bölmek ve yalnızca bazı kişileri seçmek.', s: [
   ['h', 'İki menünün farkı'],
   ['t', ['Menü', 'Ne yapar?', 'Örnek'], [['Transform (Dönüştür)', 'Var olan değişkenleri dönüştürür ya da onlardan yeni değişken üretir.', 'Yeni puan hesaplama, kategorilere ayırma, yeniden kodlama'], ['Data (Veri)', 'Veri setini düzenler ve hangi kişilerin analize gireceğini belirler.', 'Sıralama, gruplara göre ayırma, belirli kişileri seçme, dosya birleştirme']]],
   ['p', 'Bu menülerle eklenen yeni değişken veri setinin **en son sütununda** yer alır; istersen başka yere taşıyabilirsin.'],
-  ['note', 'Bu dersin verisi 20 kişiliktir. Aşağıdaki düğmeler dosyanın benzerini açar; değerler slaytlardaki ekranlardan alındı, ekranda görünmeyen satırlar uydurmadır.'],
+  ['note', 'Aşağıdaki düğmeler bu dersin **gerçek dosyasını** (ODY211 SPSS tanıtımı.sav, 20 kişi) açar. Derste SPSS’te ne çıkıyorsa burada da aynısı çıkar.'],
   ['h', 'Compute Variable: yeni değişken hesaplamak'],
   ['p', 'Örnek: Üç frekansta ölçülen saf ses eşiklerinden (500, 1000, 2000 Hz) saf ses ortalaması (SSO) hesaplanacak. İki formül de aynı sonucu verir:'],
   ['f', 'SSO = (SSE500 + SSE1000 + SSE2000) / 3', 'Parantez unutulursa yalnızca SSE2000 üçe bölünür ve sonuç yanlış çıkar.'],
   ['f', 'SSO = MEAN(SSE500, SSE1000, SSE2000)', 'Hazır fonksiyon. Eksik ölçüm varsa kalanların ortalamasını alır.'],
-  ['act', { t: 'SSO hesapla', l: ['{{Transform > Compute Variable}}', '**Target Variable** kutusuna SSO yaz.', '**Numeric Expression** kutusuna (SSE500 + SSE1000 + SSE2000) / 3 yaz.', '**OK**. SSO en son sütunda belirir.'], b: [['Veriyi ve pencereyi aç', 'do:tanitim:compute']], res: ['İlk kişi', '(30 + 32,5 + 35) / 3 = **32,5**. Sonrakiler: 45; 52,5; 62,5; 50; 67,5; 37,5; 75; 57,5; 65; 30; 47,5; 60.'] }],
+  ['act', { t: 'SSO hesapla', l: ['{{Transform > Compute Variable}}', '**Target Variable** kutusuna SSO yaz.', '**Numeric Expression** kutusuna (SSE500 + SSE1000 + SSE2000) / 3 yaz.', '**OK**. SSO en son sütunda belirir.'], b: [['Veriyi ve pencereyi aç', 'do:tanitim:compute']], res: ['Kontrol et', '1. kişi (30 + 32,5 + 35) / 3 = **32,5**. Sonrakiler sırayla: 45; 52,5; 62,5; 50; 67,5; 37,5; 75; 57,5; 65; 30; 47,5; 60; 42,5; 77,5; 50; 62,5; 45; 69,17; 35.'] }],
   ['h', 'Recode: yeniden kodlamak, sınıflandırmak'],
   ['t', ['Komut', 'Sonuç'], [['Recode into **Same** Variables', 'Kodlar aynı değişkenin üzerine yazılır. Eski değerler kaybolur.'], ['Recode into **Different** Variables', 'Yeni bir değişken oluşur, eskisi korunur. Sayısalı kategoriye çevirirken bunu kullan.']]],
   ['p', 'Örnek: Yaş üç gruba ayrılacak. 1: < 40 yaş, 2: 40–59 yaş, 3: 60 yaş ve üzeri.'],
-  ['act', { t: 'Yaş gruplarını oluştur', l: ['{{Transform > Recode into Different Variables}}', 'Yaş’ı kutuya al.', '**Output Variable** adına Yaş.grup yaz (SPSS’te ardından **Change**’e bas).', '**Old and New Values** düğmesine tıkla.', '**Range, LOWEST through value** 39 → New Value 1 → **Add**', '**Range** 40 through 59 → New Value 2 → **Add**', '**Range, value through HIGHEST** 60 → New Value 3 → **Add**', '**Continue**, **OK**.', 'Variable View’da Yaş.grup’un **Values** hücresine etiketleri gir: 1 = < 40 yaş, 2 = 40 - 59 yaş, 3 = 60 yaş ve üzeri.'], b: [['Veriyi ve pencereyi aç', 'do:tanitim:recode']], res: ['İlk 12 kişi', yasG.map(y => `${y} → **${y < 40 ? 1 : y < 60 ? 2 : 3}**`).join(', ')] }],
+  ['act', { t: 'Yaş gruplarını oluştur', l: ['{{Transform > Recode into Different Variables}}', 'Yaş’ı kutuya al.', '**Output Variable** adına Yaş.grup yaz (SPSS’te ardından **Change**’e bas).', '**Old and New Values** düğmesine tıkla.', '**Range, LOWEST through value** 39 → New Value 1 → **Add**', '**Range** 40 through 59 → New Value 2 → **Add**', '**Range, value through HIGHEST** 60 → New Value 3 → **Add**', '**Continue**, **OK**.', 'Variable View’da Yaş.grup’un **Values** hücresine etiketleri gir: 1 = < 40 yaş, 2 = 40 - 59 yaş, 3 = 60 yaş ve üzeri.'], b: [['Veriyi ve pencereyi aç', 'do:tanitim:recode']], res: ['Kontrol et', yasG.map(y => `${y} → **${y < 40 ? 1 : y < 60 ? 2 : 3}**`).join(', ') + '. Toplam: 1. grupta 6, 2. grupta 7, 3. grupta 7 kişi.'] }],
   ['tip', '“< 40” demek 39’a kadar demektir; bu yüzden **Lowest through 39** yazılır. Yaş ondalıklı girilmişse 39,5 boşta kalır, sınırları ona göre seçmek gerekir.'],
   ['h', 'Split File: analizi gruplara bölmek'],
   ['p', 'Bundan sonraki **bütün analizleri** seçtiğin değişkenin kategorileri için ayrı ayrı yapar. Örnek: cihaz kullanılan tarafı kadınlar ve erkekler için ayrı ayrı özetlemek.'],
@@ -1816,7 +1821,7 @@ DERS.push({ id: 'hata', x: 1, t: 'Slayttaki Hatalar', q: 'Slaytlarda birbiriyle 
 const IO = (() => {
   const DATEF = { 20: 1, 22: 1, 23: 1, 24: 1, 38: 1, 39: 1, 41: 1 };
   async function inflate(buf, kind) { const s = new Blob([buf]).stream().pipeThrough(new DecompressionStream(kind)); return new Uint8Array(await new Response(s).arrayBuffer()); }
-  const guess = (vals, isNum) => !isNum ? 'nominal' : new Set(vals.filter(v => v != null)).size > 24 ? 'scale' : 'nominal';
+  const guess = (vals, isNum) => !isNum ? 'nominal' : new Set(vals.filter(v => v != null)).size > 24 || vals.some(v => typeof v === 'number' && !Number.isInteger(v)) ? 'scale' : 'nominal';
 
   async function readSav(ab, name) {
     const dv = new DataView(ab), u8 = new Uint8Array(ab); const mg = String.fromCharCode(...u8.slice(0, 4)); if (mg !== '$FL2' && mg !== '$FL3') throw new UserError(L('Bu dosya geçerli bir .sav dosyası değil.', 'This is not a valid .sav file.'));
@@ -2261,7 +2266,7 @@ function runEl(r, pg) {
 function lazy(el, f) { DV.io ||= new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { DV.io.unobserve(e.target); e.target.go?.(); } }), { root: $('#dbody'), rootMargin: '600px' }); el.go = f; el.classList.add('wait'); DV.io.observe(el); }
 /* Veriyi hazırlar: gereken değişkenler açık dosyada varsa ona dokunmaz */
 function withData(r, f) {
-  const P = PROCS[r.id], need = r.id ? P.targets.flatMap(t => (r.s[t.id] || []).flat()).filter(Boolean) : r.need || []; const nm = sampleOf(r.ds || 'ody').make().name, own = !SAMPLES.some(x => x.make().name === S.ds.name); // kendi dosyası (gerçek ODY211 gibi) da olur, başka örnek veri olmaz
+  const P = PROCS[r.id], need = r.id ? P.targets.flatMap(t => (r.s[t.id] || []).flat()).filter(Boolean) : r.need || []; const nm = sampleOf(r.ds || 'ody').make().name, own = !/_benzeri$/.test(S.ds.name) && !SAMPLES.some(x => x.make().name === S.ds.name); // kendi dosyası (gerçek ODY211 gibi) da olur, başka örnek veri olmaz
   if (need.length && need.every(byName) && (S.ds.name === nm || own && r.ds !== 'tanitim')) return f();
   guardLoss(() => { load(sampleOf(r.ds || 'ody').make(), 'Ders verisi açıldı.'); f(); });
 }
